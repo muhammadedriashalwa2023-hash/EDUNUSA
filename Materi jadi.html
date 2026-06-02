@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Potensi Ekonomi Lingkungan - Materi Pembelajaran</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    /* =========================================
+       GAYA DASAR & TEMA DARK GLASSMORPHISM
+       ========================================= */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #e0e0e0;
+        line-height: 1.8;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* Header Styling */
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(255, 255, 255, 0.02);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        animation: slideDown 0.8s ease-out;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+        color: #00ffcc;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+    }
+
+    .container {
+        display: flex;
+        flex: 1;
+        max-width: 1300px;
+        margin: 2rem auto;
+        width: 95%;
+        gap: 2rem;
+    }
+
+    /* =========================================
+       SIDEBAR NAVIGATION
+       ========================================= */
+    .sidebar {
+        flex: 0 0 260px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 1.5rem;
+        height: fit-content;
+        position: sticky;
+        top: 2rem;
+        animation: slideLeft 0.8s ease-out;
+    }
+
+    .sidebar button {
+        display: block;
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-left: 4px solid transparent;
+        text-align: left;
+        padding: 1rem 1.2rem;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #aaaaaa;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 0 10px 10px 0;
+    }
+
+    .sidebar button:hover {
+        background-color: rgba(0, 255, 204, 0.1);
+        color: #ffffff;
+        transform: translateX(5px);
+    }
+
+    .sidebar button.active {
+        background-color: rgba(0, 255, 204, 0.15);
+        color: #00ffcc;
+        border-left-color: #00ffcc;
+        box-shadow: 2px 2px 15px rgba(0, 255, 204, 0.2);
+    }
+
+    /* =========================================
+       MAIN CONTENT AREA
+       ========================================= */
+    .content-area {
+        flex: 1;
+        background: transparent;
+        border-radius: 20px;
+        padding: 0; 
+        font-size: 1.05rem;
+        overflow: hidden;
+    }
+
+    .tab-content {
+        display: none;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    h2 {
+        color: #00ffcc;
+        border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+        padding-bottom: 0.5rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+    h3 {
+        color: #ffd700;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    h4 {
+        color: #ff99cc;
+        font-size: 1.2rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+
+    .highlight { color: #ffd700; font-weight: 600; }
+    .term { color: #ff99cc; font-weight: 600; font-style: italic; }
+    .note { font-size: 0.9rem; color: #aaaaaa; font-style: italic; display: block; margin-top: 5px; }
+
+    /* =========================================
+       KARTU MINECRAFT / IFRAME 3D (MATERI A)
+       ========================================= */
+    .minecraft-container {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    .mc-card {
+        display: flex;
+        align-items: flex-start;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 16px;
+        padding: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+        transition: transform 0.4s, box-shadow 0.4s;
+        position: relative;
+    }
+
+    .mc-card:hover {
+        transform: scale(1.02) translateX(5px);
+        border-color: #00ffcc;
+        box-shadow: -10px 15px 30px rgba(0, 255, 204, 0.15);
+    }
+
+    .mc-text {
+        flex: 1;
+        padding-left: 2rem;
+    }
+    
+    .mc-text h4 { margin: 0 0 15px 0; border-bottom: 2px dashed #ff99cc; display: inline-block; }
+    
+    #card-hutan { background-image: linear-gradient(rgba(15, 32, 39, 0.85), rgba(44, 83, 100, 0.85)), url('https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Bacground%20Materi%20A.jpg'); background-size: cover; background-position: center; }
+    #card-tambang { background-image: linear-gradient(rgba(15, 32, 39, 0.85), rgba(44, 83, 100, 0.85)), url('https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Background%20Materi%20B.jpg'); background-size: cover; background-position: center; }
+    #card-maritim { background-image: linear-gradient(rgba(15, 32, 39, 0.85), rgba(44, 83, 100, 0.85)), url('https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Background%20Materi%20c.jpg'); background-size: cover; background-position: center; }
+
+    .img-source { position: absolute; bottom: 8px; right: 15px; font-size: 8pt; font-style: italic; color: #aaaaaa; background: rgba(0,0,0,0.6); padding: 2px 6px; border-radius: 4px; }
+
+    .forest-types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .forest-box {
+        background: rgba(0, 0, 0, 0.5); border: 1px solid #00ffcc; border-radius: 12px; padding: 1rem;
+        font-weight: bold; color: #00ffcc; cursor: pointer; transition: all 0.3s ease; text-align: center;
+    }
+    .forest-box:hover { background: rgba(0, 255, 204, 0.2); transform: translateY(-5px); border-color: #ffd700; color: #ffd700; }
+
+    /* =========================================
+       MODAL POP-UP (DARK THEME)
+       ========================================= */
+    .modal-overlay {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+        display: flex; justify-content: center; align-items: center;
+        z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+    }
+    .modal-overlay.show { opacity: 1; visibility: visible; }
+
+    .modal-content {
+        background: #11222c; border: 1px solid rgba(0,255,204,0.3); border-top: 5px solid #00ffcc;
+        padding: 1.5rem; border-radius: 16px; max-width: 600px; width: 90%; max-height: 90vh;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.7); display: flex; flex-direction: column; color: #e0e0e0;
+    }
+    
+    .modal-scroll-area { overflow-y: auto; padding-right: 10px; }
+    .modal-scroll-area::-webkit-scrollbar { width: 8px; }
+    .modal-scroll-area::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 8px; }
+    .modal-scroll-area::-webkit-scrollbar-thumb { background: #00ffcc; border-radius: 8px; }
+
+    .modal-close {
+        position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.1); border: none;
+        border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; color: #fff; cursor: pointer;
+        transition: all 0.2s; z-index: 15;
+    }
+    .modal-close:hover { background: #ff4d4d; color: #fff; }
+
+    .modal-image-container { text-align: center; margin: 1rem 0; display: none; }
+    .modal-image-container img { max-width: 100%; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+    .modal-caption { color: #00ffcc; margin-top: 10px; font-weight: bold; }
+    
+    .gold-3d-viewer { width: 100%; height: 300px; background-color: rgba(255,255,255,0.05); border-radius: 12px; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.1); object-fit: contain; }
+
+    /* =========================================
+       ANIMASI SPESIFIK & KOMPONEN (MATERI A)
+       ========================================= */
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    @keyframes tradeExchange { 0% { transform: translateX(-20px); opacity: 0; } 50% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(20px); opacity: 0; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    .flex-row { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; margin-top: 2rem; margin-bottom: 2rem;}
+    .text-content-trade { flex: 1.5; min-width: 300px; }
+    .visual-content-trade { flex: 1; display: flex; justify-content: center; align-items: center; min-width: 300px; }
+
+    .trade-animation { display: flex; align-items: center; gap: 20px; font-size: 4rem; color: #00ffcc; }
+    .exchange-arrows { display: flex; flex-direction: column; gap: 10px; color: #ffd700; font-size: 2rem; }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+    .stat-card { background: rgba(0, 255, 204, 0.05); border: 1px solid #00ffcc; border-radius: 15px; padding: 20px; text-align: center; animation: float 4s ease-in-out infinite; }
+    .stat-card h3 { font-size: 2.5rem; margin-bottom: 5px; color: #fff; margin-top:0;}
+    .stat-card p { font-size: 0.9rem; text-align: center; margin:0;}
+
+    .factory-process { display: flex; align-items: center; justify-content: space-between; width: 100%; background: rgba(0,0,0,0.5); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); }
+    .step { text-align: center; font-size: 2.5rem; }
+    .step p { font-size: 0.85rem; margin-top: 10px; text-align: center; margin-bottom: 0;}
+    .step i.raw { color: #8B4513; } .step i.smelter { color: #aaaaaa; } .step i.battery { color: #32CD32; }
+    .arrow-animate { font-size: 2rem; color: #ffd700; animation: tradeExchange 2s infinite; }
+
+    .chart-container { display: flex; align-items: flex-end; justify-content: space-around; height: 250px; width: 100%; border-bottom: 2px solid #fff; border-left: 2px solid #fff; padding-bottom: 10px; padding-left: 10px; }
+    .bar { width: 80px; background: linear-gradient(to top, #00ffcc, #0066ff); border-radius: 5px 5px 0 0; display: flex; align-items: flex-start; justify-content: center; color: #fff; font-weight: bold; padding-top: 10px; transition: height 1.5s ease-out; height: 0; }
+    .bar-label { text-align: center; margin-top: 10px; font-size: 0.9rem; }
+
+    /* =========================================
+       CSS BARU UNTUK BAGIAN B (TEXT FLOW NORMAL & TANGGA)
+       ========================================= */
+    .stairs-wrapper {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        height: 250px;
+        border-bottom: 3px solid #e0e0e0;
+        padding-bottom: 10px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+    
+    .stair-step {
+        width: 30%;
+        border-radius: 8px 8px 0 0;
+        text-align: center;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 20px;
+        transition: height 1.5s ease-out;
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+    }
+    
+    .stair-step i { font-size: 2.2rem; margin-bottom: 10px; }
+    .stair-step span { font-size: 1.05rem; font-weight: bold; }
+
+    /* Kotak Penjelasan Animasi */
+    .animation-desc-box {
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 4px solid #00ffcc;
+        padding: 20px;
+        border-radius: 0 12px 12px 0;
+        margin-top: 30px;
+    }
+    .animation-desc-box ul {
+        margin-top: 10px;
+        margin-left: 20px;
+        color: #cccccc;
+    }
+    .animation-desc-box li {
+        margin-bottom: 8px;
+    }
+
+    /* =========================================
+       OVERLAY 360 PANORAMA (100% KUNCI POSISI & FULLSCREEN MURNI)
+       ========================================= */
+    .panorama-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        width: 100vw; height: 100vh;
+        background: #000;
+        z-index: 99999;
+        display: none;
+        overflow: hidden;
+        margin: 0; padding: 0;
+    }
+    .panorama-overlay.show {
+        display: block; 
+    }
+    .panorama-header {
+        position: absolute;
+        top: 25px; left: 25px;
+        z-index: 2; /* Di atas iframe */
+    }
+    /* Desain tombol diubah jadi permanen dan lebih mencolok (merah) */
+    .btn-kembali {
+        background: #e74c3c;
+        color: #fff;
+        border: 2px solid #fff;
+        padding: 12px 24px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        transition: all 0.3s ease;
+    }
+    .btn-kembali:hover {
+        background: #c0392b;
+        transform: scale(1.05);
+    }
+    .panorama-iframe {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        width: 100vw; height: 100vh;
+        border: none;
+        margin: 0; padding: 0;
+        z-index: 1; /* Di bawah tombol Kembali */
+        display: block;
+    }
+
+    @media (max-width: 850px) {
+        .container { flex-direction: column; }
+        .sidebar { position: static; flex: auto; margin-bottom: 1rem; }
+        .mc-card { flex-direction: column; align-items: center; padding: 1.5rem; }
+        .mc-text { padding-left: 0; padding-top: 1rem; }
+        .factory-process { flex-direction: column; gap: 20px; }
+        .arrow-animate { transform: rotate(90deg); animation: none; }
+        .stairs-wrapper { height: 200px; }
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>Tema III: Potensi Ekonomi Lingkungan</h1>
+</header>
+
+<div class="container">
+    <aside class="sidebar">
+        <button class="tab-link active" onclick="openTab(event, 'tab-A')"><i class="fas fa-leaf"></i> A. Sumber Daya Alam</button>
+        <button class="tab-link" onclick="openTab(event, 'tab-B')"><i class="fas fa-rocket"></i> B. Potensi Negara Maju</button>
+        <button class="tab-link" onclick="openTab(event, 'tab-C')"><i class="fas fa-map-signs"></i> C. Toponimi Daerah</button>
+        <button class="tab-link" onclick="openTab(event, 'tab-D')"><i class="fas fa-store"></i> D. Ekonomi Sekitar</button>
+        <button class="tab-link" onclick="openTab(event, 'tab-E')"><i class="fas fa-users"></i> E. Interaksi Sosial</button>
+    </aside>
+
+    <main class="content-area">
+        
+        <section class="tab-content active" id="tab-A">
+            <h2>A. Pemanfaatan dan Pelestarian Potensi Sumber Daya Alam</h2>
+            
+            <div class="reveal">
+                <h3>1. Potensi Sumber Daya Alam di Indonesia</h3>
+                <p>Sumber daya alam pada dasarnya adalah semua kekayaan berupa benda mati maupun makhluk hidup yang berada di bumi dan dapat dimanfaatkan untuk memenuhi hajat hidup umat manusia. Agar lebih mudah memahaminya, kita dapat membagi sumber daya alam ini berdasarkan kemampuannya untuk memulihkan diri (kelestariannya). Kelompok pertama adalah sumber daya alam yang dapat diperbarui (renewable resources). Bayangkan air yang terus mengalir dari siklus hujan, atau pepohonan di hutan yang bisa ditanam kembali setelah ditebang inilah contoh sumber daya alam yang tidak akan habis jika dikelola dengan bijak. Kelompok kedua adalah sumber daya alam yang tidak dapat diperbarui (nonrenewable resources). Ibarat sebuah tabungan yang tidak pernah diisi ulang, sumber daya jenis ini (seperti minyak bumi, gas, dan batu bara) membutuhkan waktu jutaan tahun untuk terbentuk. Jika terus dikeruk, persediaannya akan benar-benar habis tanpa sisa.</p>
+                <p>Secara lebih mengerucut, mengingat posisi geografis dan kondisi geologisnya, Indonesia dianugerahi tiga potensi sumber daya alam raksasa yang menjadi tulang punggung kehidupan bangsanya. Ketiga potensi besar tersebut meliputi hamparan hutan yang luas, kandungan bahan tambang yang berlimpah di perut bumi, serta kekayaan kemaritiman atau kelautan yang luar biasa.</p>
+            </div>
+
+            <div class="minecraft-container reveal">
+                <div class="mc-card" id="card-hutan">
+                    <div style="width: 100px; height: 100px; flex-shrink: 0; margin-top: 1rem; position: relative;">
+                        <iframe src="https://raw.githack.com/muhammadedriashalwa2023-hash/Socialsphere/main/Diorama%20Hutan.html" style="width: 250px; height: 250px; border: none; transform: scale(0.4); transform-origin: top left; position: absolute; top: 0; left: 0; background-color: transparent;" scrolling="no" title="Diorama Hutan"></iframe>
+                    </div>
+                    <div class="mc-text">
+                        <h4>🌲 a. Sumber Daya Alam Hutan</h4>
+                        <p>Hutan bukanlah sekadar kumpulan pepohonan biasa. Luar biasanya, lebih dari separuh daratan Indonesia atau sekitar 63 persen (seluas 120,6 juta hektare) ditetapkan sebagai kawasan hutan. Agar kekayaan ini tidak dirusak secara serampangan, pemerintah mengklasifikasikan hutan menjadi tiga jenis berdasarkan fungsinya.</p>
+                        <p style="color: #00ffcc; font-size: 0.9rem;"><strong>Klik kotak di bawah ini untuk melihat detailnya:</strong></p>
+                        <div class="forest-types-grid">
+                            <button class="forest-box" onclick="openForestModal('produksi')">🪓 Hutan Produksi</button>
+                            <button class="forest-box" onclick="openForestModal('lindung')">🛡️ Hutan Lindung</button>
+                            <button class="forest-box" onclick="openForestModal('konservasi')">🐾 Hutan Conservasi</button>
+                        </div>
+                    </div>
+                    <span class="img-source">Sumber gambar pexels.com</span>
+                </div>
+
+                <div class="mc-card" id="card-tambang">
+                    <div style="width: 75px; height: 75px; flex-shrink: 0; margin-top: 1rem; position: relative;">
+                        <iframe src="https://raw.githack.com/muhammadedriashalwa2023-hash/Socialsphere/main/Diorama%20Tambang.html" style="width: 500px; height: 500px; border: none; transform: scale(0.15); transform-origin: top left; position: absolute; top: 0; left: 0; background-color: transparent;" scrolling="no" title="Diorama Tambang"></iframe>
+                    </div>
+                    <div class="mc-text">
+                        <h4>⛏️ b. Sumber Daya Alam Tambang</h4>
+                        <p>Pertambangan digolongkan menjadi tiga kelas utama: Golongan A (strategis/milik negara seperti batu bara dan minyak bumi), Golongan B (vital/dikelola izin khusus seperti emas, nikel, tembaga), dan Golongan C (industri seperti granit dan pasir). Prosesnya panjang dari prospeksi, eksplorasi, eksploitasi, hingga pengolahan.</p>
+                        <p style="color: #00ffcc; font-size: 0.9rem; margin-top: 1rem;"><strong>Klik kotak di bawah ini untuk mengeksplorasi Gambar Batuan Tambang:</strong></p>
+                        
+                        <div class="forest-types-grid" style="margin-top: 0.5rem;">
+                            <button class="forest-box" style="border-color: #ffd700; color: #ffd700;" onclick="openMineralModal('emas')">👑 Emas (Gol. B)</button>
+                            <button class="forest-box" style="border-color: #ff8c00; color: #ff8c00;" onclick="openMineralModal('bauksit')">🧱 Bauksit (Gol. B)</button>
+                            <button class="forest-box" style="border-color: #b0c4de; color: #b0c4de;" onclick="openMineralModal('timah')">🥫 Timah (Gol. B)</button>
+                            <button class="forest-box" style="border-color: #cd7f32; color: #cd7f32;" onclick="openMineralModal('tembaga')">🥉 Tembaga (Gol. B)</button>
+                            <button class="forest-box" style="border-color: #32cd32; color: #32cd32;" onclick="openMineralModal('nikel')">🔋 Nikel (Gol. B)</button>
+                            <button class="forest-box" style="border-color: #aaaaaa; color: #aaaaaa;" onclick="openMineralModal('batubara')">⚫ Batu Bara (Gol. A)</button>
+                            <button class="forest-box" style="border-color: #e6e6fa; color: #e6e6fa;" onclick="openMineralModal('granit')">🪨 Granit (Gol. C)</button>
+                        </div>
+                    </div>
+                    <span class="img-source">Sumber gambar pexels.com</span>
+                </div>
+
+                <div class="mc-card" id="card-maritim">
+                    <div style="width: 120px; height: 75px; flex-shrink: 0; margin-top: 1rem; position: relative;">
+                        <iframe src="https://raw.githack.com/muhammadedriashalwa2023-hash/Socialsphere/main/Diorama%20Laut.html" style="width: 400px; height: 250px; border: none; transform: scale(0.3); transform-origin: top left; position: absolute; top: 0; left: 0; background-color: transparent;" scrolling="no" title="Diorama Laut"></iframe>
+                    </div>
+                    <div class="mc-text">
+                        <h4>🌊 c. Sumber Daya Alam Kemaritiman</h4>
+                        <p>Indonesia adalah negara kepulauan, sehingga laut bukan hanya pembatas antarpulau, tetapi juga ruang kehidupan yang sangat penting bagi masyarakat. Laut menyediakan sumber pangan, lapangan kerja, jalur transportasi, tempat wisata, dan sumber energi. Indonesia juga berada di kawasan Coral Triangle, yaitu wilayah laut yang dikenal sangat kaya keanekaragaman hayati, sehingga terumbu karang dan biota laut di Indonesia memiliki nilai yang sangat tinggi bagi kehidupan manusia maupun kelestarian lingkungan. Karena itu, sumber daya alam kemaritiman Indonesia dapat dimanfaatkan melalui perikanan tangkap, budidaya laut, pariwisata bahari, serta energi terbarukan seperti gelombang dan pasang surut.</p>
+                        <p>Salah satu contoh yang paling indah adalah Kepulauan Komodo. Kawasan ini terkenal memiliki terumbu karang yang beragam dan indah, air laut yang jernih, serta pemandangan pesisir yang sangat memukau. Di sana juga ada Pantai Pink, yang warna pasir merah mudanya terbentuk secara alami dari campuran pasir putih, pecahan karang merah, dan organisme laut mikroskopis bernama Foraminifera. Keindahan alam Komodo membuat wilayah ini tidak hanya penting sebagai kawasan konservasi, tetapi juga sangat cocok dijadikan contoh pariwisata bahari Indonesia yang terkenal di dunia.</p>
+                        
+                        <p style="color: #00ffcc; font-size: 0.9rem; margin-top: 1rem;"><strong>Klik kotak di bawah ini untuk mengeksplorasi keindahan bawah laut secara 360°:</strong></p>
+                        <div class="forest-types-grid" style="margin-top: 0.5rem;">
+                            <button class="forest-box" style="border-color: #00ffcc; color: #00ffcc;" onclick="openPanorama('https://www.airpano.com/embed.php?3D=komodo-underwater&startscene=0&ath=154.149&atv=-0.000&fov=82.00')">🦈 Goa Bawah Laut (Komodo)</button>
+                        </div>
+                    </div>
+                    <span class="img-source">Sumber gambar pexels.com</span>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-top: 3rem;">
+                <h3>2. Penyebab Perubahan Potensi Sumber Daya Alam</h3>
+                <p>Seiring berjalannya waktu, kekayaan alam yang melimpah ini perlahan mulai menyusut. Akar permasalahan utamanya bermula dari ledakan jumlah populasi manusia. Ketika jumlah manusia semakin banyak, kebutuhan akan makanan, pakaian, tempat tinggal, dan bahan bakar otomatis melonjak drastis. Akibatnya, alam dikeruk secara berlebihan (eksploitasi) jauh melampaui kemampuannya untuk memulihkan diri.</p>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <img src="https://imgs.mongabay.com/wp-content/uploads/sites/20/2024/12/02164931/48-scaled.jpg" alt="Tambang nikel raksasa di Halmahera Tengah" style="max-width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
+                    <span class="note" style="text-align: center; line-height: 1.3;">Tambang nikel raksasa yang dioperasikan oleh berbagai perusahaan tersebar di bukit-bukit, membuka lahan hutan untuk mendirikan peleburan baru bagi produksi baterai listrik di Halmahera Tengah, Maluku Utara, Indonesia.<br>Sumber: mongabay.co.id</span>
+                </div>
+
+                <p>Contoh nyata yang sedang terjadi saat ini adalah fenomena deforestasi atau pembukaan hutan besar-besaran untuk industri pertambangan nikel. Indonesia saat ini menjadi negara penghasil nikel terbesar di dunia. Namun, pembukaan tambang ini membawa dampak besar terhadap lingkungan. Menurut penelitian dalam jurnal *The Extractive Industries and Society* tahun 2024, aktivitas tambang nikel di Indonesia menyebabkan kerusakan lahan yang ternyata bisa mencapai 20 kali lebih besar dibandingkan perkiraan sebelumnya.</p>
+                
+                <p>Banyak hutan dibuka untuk jalan tambang, tempat pengolahan, pelabuhan, hingga kawasan industri. Jadi, bukan hanya lokasi penggalian yang rusak, tetapi juga wilayah di sekitarnya.</p>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <img src="https://imgs.mongabay.com/wp-content/uploads/sites/20/2024/12/02164837/30-scaled.jpg" alt="Pemrosesan bijih nikel di IWIP" style="max-width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
+                    <span class="note" style="text-align: center; line-height: 1.3;">Pemrosesan bijih nikel dilakukan di Indonesia Weda Bay Industrial Park (IWIP) di Lelilef Sawai, Halmahera Tengah, Maluku Utara, Indonesia.<br>Sumber: mongabay.co.id</span>
+                </div>
+
+                <p>Selain itu, penelitian dalam jurnal One Earth tahun 2024 menemukan bahwa pertambangan nikel di Sulawesi menyebabkan penurunan luas hutan secara cepat. Penelitian tersebut menjelaskan bahwa desa-desa yang berada di sekitar kawasan tambang mengalami kehilangan tutupan hutan lebih besar dibandingkan daerah yang tidak memiliki tambang. Para peneliti juga menemukan bahwa dampak tambang tidak hanya merusak lingkungan, tetapi juga memengaruhi kehidupan masyarakat. Memang, tambang membuka lapangan pekerjaan dan meningkatkan pendapatan sebagian warga.</p>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <img src="https://indomgb.s3.amazonaws.com/wp-content/uploads/2024/07/22001854/Mandiodo_Tangkapan-ikan-nelayan-Mandiodo-1200x800.jpg" alt="Nelayan Mandiodo" style="max-width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);">
+                    <span class="note" style="text-align: center; line-height: 1.3;">Nelayan Mandiodo, sulit dapat ikan lagi ketika laut sudah rusak karena limbah tambang nikel.<br>Sumber: mongabay.co.id</span>
+                </div>
+
+                <p style="margin-bottom: 0;">Namun, di sisi lain masyarakat juga menghadapi berbagai masalah, seperti:</p>
+                <ul style="margin-top: 0.5rem; margin-bottom: 1.5rem; padding-left: 2rem; line-height: 1.6;">
+                    <li>Air sungai menjadi keruh</li>
+                    <li>Udara dipenuhi debu</li>
+                    <li>Hasil tangkapan nelayan menurun</li>
+                    <li>Dan suhu lingkungan menjadi lebih panas</li>
+                </ul>
+
+                <p style="margin-bottom: 0;">Penelitian lain tentang wilayah Morowali di Sulawesi Tengah menunjukkan bahwa kerusakan ekosistem hutan akibat tambang nikel menyebabkan kerugian ekonomi yang sangat besar. Dalam Journal of Environmental Policy and Technology, nilai ekonomi hutan yang hilang diperkirakan mencapai sekitar Rp2,76 triliun per tahun. Nilai tersebut berasal dari hilangnya manfaat hutan, seperti:</p>
+                <ul style="margin-top: 0.5rem; margin-bottom: 1.5rem; padding-left: 2rem; line-height: 1.6;">
+                    <li>Penyedia air bersih,</li>
+                    <li>Penghasil oksigen,</li>
+                    <li>Pencegah banjir,</li>
+                    <li>Tempat hidup hewan,</li>
+                    <li>Serta sumber makanan dan mata pencaharian masyarakat.</li>
+                </ul>
+
+                <p>Artinya, walaupun tambang menghasilkan uang, kerusakan lingkungan yang ditimbulkan juga menyebabkan kerugian besar bagi kehidupan manusia.</p>
+
+                <p>Selain kerusakan hutan, aktivitas pertambangan juga meningkatkan risiko bencana alam. Ketika pohon ditebang, tanah menjadi tidak kuat menahan air hujan. Akibatnya, longsor dan banjir lebih mudah terjadi. Hutan sebenarnya berfungsi seperti “spons besar” yang menyerap air hujan. Jika hutan hilang, air langsung mengalir deras ke sungai dan menyebabkan banjir. Penelitian dari Jurnal Ilmu Kehutanan tahun 2024 menjelaskan bahwa hutan memiliki kemampuan penting untuk menyerap karbon dioksida (CO₂), yaitu gas penyebab pemanasan global. Jika hutan rusak akibat tambang, maka kemampuan bumi menyerap karbon juga menurun. Akibatnya, suhu bumi semakin panas dan perubahan iklim semakin cepat terjadi.</p>
+
+                <p>Selain itu, data dari Minerba One Data Indonesia tahun 2024 menunjukkan bahwa dalam 10 tahun terakhir terdapat sekitar 1.642 kecelakaan kerja dan 224 pekerja meninggal dunia di sektor pertambangan Indonesia. Data ini menunjukkan bahwa aktivitas tambang juga memiliki risiko tinggi terhadap keselamatan manusia. Dari berbagai penelitian tersebut dapat disimpulkan bahwa pertambangan nikel memang memberikan keuntungan ekonomi, tetapi juga membawa dampak besar terhadap lingkungan dan kehidupan masyarakat. Kerusakan hutan, pencemaran air, hilangnya habitat hewan, meningkatnya banjir, serta perubahan iklim menjadi masalah serius yang harus diperhatikan.</p>
+
+                <div style="margin-top: 2rem; background: rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #00ffcc;">
+                    <h4 style="margin-top: 0; margin-bottom: 1rem; color: #00ffcc; border-bottom: none;">Sumber Referensi:</h4>
+                    <ol style="font-size: 0.95rem; margin-left: 0; padding-left: 1.5rem; line-height: 1.6;">
+                        <li style="margin-bottom: 12px;"><strong>Jurnal:</strong> The Extractive Industries and Society<br><strong>Judul:</strong> An Empirical Estimate of the Land Footprint of Nickel from Laterite Mining in Indonesia<br><strong>Tahun:</strong> 2024</li>
+                        <li style="margin-bottom: 12px;"><strong>Jurnal:</strong> One Earth<br><strong>Judul:</strong> Nickel Mining Reduced Forest Cover in Indonesia but Had Mixed Outcomes for Well-Being<br><strong>Tahun:</strong> 2024</li>
+                        <li style="margin-bottom: 12px;"><strong>Jurnal:</strong> Journal of Environmental Policy and Technology (JEPTEC)<br><strong>Judul:</strong> Analisis Kerusakan Ekosistem Hutan Akibat Aktivitas Pertambangan Nikel di Morowali<br><strong>Tahun:</strong> 2024</li>
+                        <li style="margin-bottom: 12px;"><strong>Jurnal:</strong> Jurnal Ilmu Kehutanan<br><strong>Judul:</strong> Peran Hutan dalam Mitigasi Perubahan Iklim melalui Penyerapan Karbon<br><strong>Tahun:</strong> 2024</li>
+                        <li style="margin-bottom: 12px;"><strong>Jurnal:</strong> Jurnal Rekayasa Tambang dan Lingkungan<br><strong>Judul:</strong> Analisis Keselamatan dan Kesehatan Kerja pada Industri Pertambangan Indonesia Berdasarkan Data Minerba One Data Indonesia<br><strong>Tahun:</strong> 2024</li>
+                    </ol>
+                </div>
+            </div>
+
+            <hr style="border: 0; height: 1px; background: rgba(0,255,204,0.3); margin: 3rem 0;">
+
+            <div class="reveal">
+                <h3>3. Perdagangan Internasional Akibat Perbedaan Sumber Daya (Studi Kasus Nikel)</h3>
+                
+                <div class="flex-row">
+                    <div class="text-content-trade">
+                        <h4>Apa itu Perdagangan Internasional?</h4>
+                        <p><span class="highlight">Perdagangan internasional</span> <span class="term">(international trade)</span> adalah kegiatan jual beli barang dan jasa yang dilakukan antara satu negara dengan negara lain. Melibatkan dua proses utama: <span class="highlight">Ekspor</span> <span class="term">(export)</span> atau menjual ke luar negeri, dan <span class="highlight">Impor</span> <span class="term">(import)</span> atau membeli dari luar negeri.</p>
+                        <p>Mengapa ini terjadi? Karena <b>tidak ada satupun negara di dunia yang bisa menghasilkan semua barang yang mereka butuhkan sendiri.</b> Setiap negara pasti memiliki perbedaan kekayaan sumber daya alam <span class="term">(natural resources)</span>, iklim, dan teknologi. Indonesia mengambil peran krusial sebagai negara penyuplai bahan baku yang sangat dibutuhkan dunia.</p>
+                    </div>
+                    <div class="visual-content-trade">
+                        <div class="trade-animation">
+                            <i class="fas fa-globe-asia"></i>
+                            <div class="exchange-arrows">
+                                <i class="fas fa-truck-fast"></i>
+                                <i class="fas fa-ship"></i>
+                            </div>
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="flex-row" style="flex-direction: row-reverse;">
+                    <div class="text-content-trade">
+                        <h4>Harta Karun Indonesia: Era Emas Nikel</h4>
+                        <p>Salah satu harta karun terbesar kita adalah <span class="highlight">Nikel</span> <span class="term">(nickel)</span>, logam transisi putih keperakan yang sangat kuat. Di era modern ini, nikel menjadi "emas baru" sebagai bahan baku utama pembuatan baterai kendaraan listrik atau EV <span class="term">(Electric Vehicle)</span>.</p>
+                        <p>Berdasarkan data <b>USGS</b> <span class="term">(United States Geological Survey — lembaga penelitian geologi resmi Amerika Serikat)</span> pada tahun 2024, Indonesia memproduksi sekitar 2,2 juta ton nikel dan memiliki cadangan 55 juta ton! <b>IEA</b> <span class="term">(International Energy Agency — lembaga energi global)</span> juga memproyeksikan permintaan nikel naik 6-8% untuk transisi dunia ke energi bersih.</p>
+                    </div>
+                    <div class="visual-content-trade">
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <i class="fas fa-mountain fa-2x" style="color:#8B4513;"></i>
+                                <h3 class="counter" data-target="2.2">0</h3>
+                                <p>Juta Ton<br>Produksi (2024)</p>
+                            </div>
+                            <div class="stat-card" style="animation-delay: 1s;">
+                                <i class="fas fa-gem fa-2x" style="color:#00ffcc;"></i>
+                                <h3 class="counter" data-target="55">0</h3>
+                                <p>Juta Ton<br>Cadangan Dunia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="flex-row">
+                    <div class="text-content-trade">
+                        <h4>Hilirisasi & Metalurgi: Dari Mentah Menjadi Mewah</h4>
+                        <p>Dulu kita menjual nikel mentah dengan harga murah. Untuk menghentikan kerugian ini, sejak Januari 2020 pemerintah menerapkan <span class="highlight">Hilirisasi</span> <span class="term">(downstream processing)</span>, yaitu larangan ekspor bahan mentah agar wajib diolah di dalam negeri terlebih dahulu.</p>
+                        <p>Melalui ilmu <span class="highlight">Metalurgi</span> <span class="term">(metallurgy — sains pengolahan logam)</span>, batuan nikel dimasukkan ke dalam <span class="highlight">Smelter</span> <span class="term">(smelting plant — pabrik peleburan bersuhu tinggi)</span> untuk dimurnikan menjadi produk mahal seperti baja tahan karat atau komponen baterai.</p>
+                    </div>
+                    <div class="visual-content-trade" style="width: 100%;">
+                        <div class="factory-process">
+                            <div class="step">
+                                <i class="fas fa-cubes raw"></i>
+                                <p>Batuan Mentah<br><span class="note">(Harga Murah)</span></p>
+                            </div>
+                            <i class="fas fa-angle-double-right arrow-animate"></i>
+                            <div class="step">
+                                <i class="fas fa-industry smelter"></i>
+                                <p>Pabrik Smelter<br><span class="note">(Proses Metalurgi)</span></p>
+                            </div>
+                            <i class="fas fa-angle-double-right arrow-animate"></i>
+                            <div class="step">
+                                <i class="fas fa-car-battery battery"></i>
+                                <p>Baterai EV<br><span class="note">(Harga Mahal)</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="flex-row" style="flex-direction: row-reverse;">
+                    <div class="text-content-trade">
+                        <h4>Dampak Ekonomi: Lonjakan Nilai Ekspor</h4>
+                        <p>Dengan menjual barang jadi, Indonesia mendapat <span class="highlight">Nilai Tambah</span> <span class="term">(value added)</span> luar biasa. Sebelum hilirisasi (2017), ekspor nikel hanya sekitar <b>US$ 3,3 miIiar</b>. Istilah <b>US$</b> <span class="term">(United States Dollar)</span> adalah mata uang standar internasional.</p>
+                        <p>Pada 2022 (setelah hilirisasi), nilai tersebut meroket tajam menjadi <b>US$ 33,8 miIiar!</b> Ini membuktikan penguasaan teknologi pengolahan sumber daya alam sangat menentukan posisi kekuatan ekonomi sebuah negara.</p>
+                    </div>
+                    <div class="visual-content-trade" style="flex-direction: column;">
+                        <div class="chart-container">
+                            <div><div class="bar" id="bar1" style="height: 0;" data-height="15%">US$ 3.3 M</div></div>
+                            <div><div class="bar" id="bar2" style="height: 0;" data-height="100%">US$ 33.8 M</div></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-around; width: 100%;">
+                            <span class="bar-label">Tahun 2017<br><span class="term">(Jual Mentah)</span></span>
+                            <span class="bar-label">Tahun 2022<br><span class="term">(Hilirisasi)</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        
+        <section class="tab-content" id="tab-B">
+            <h2>B. Visi Indonesia Emas 2045: Langkah Menuju Negara Maju</h2>
+
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <p><strong>Indonesia Emas 2045</strong> adalah cita-cita besar Indonesia saat berusia 100 tahun pada 2045. Cita-cita ini bukan berarti Indonesia pasti langsung menjadi negara maju, tetapi menjadi arah bersama yang ingin dicapai melalui pendidikan yang lebih baik, pekerjaan yang lebih layak, ekonomi yang lebih kuat, dan kehidupan masyarakat yang lebih sejahtera. Dalam dokumen resmi Bappenas, visi 2045 menekankan peningkatan kualitas manusia, pemerataan kesejahteraan, dan daya saing bangsa. <sup>[1]</sup></p>
+                <p>Untuk memahami bagian ini, kita perlu melihat keadaan Indonesia sekarang. BPS mencatat jumlah penduduk Indonesia pertengahan tahun 2025 sekitar <strong>284,4 juta jiwa</strong>. Pada tahun 2025, ekonomi Indonesia juga tumbuh <strong>5,11%</strong>, dan tingkat kemiskinan pada Maret 2025 tercatat <strong>8,47%</strong>. Artinya, Indonesia punya modal yang besar, tetapi masih punya pekerjaan rumah yang juga besar. <sup>[2][3][4]</sup></p>
+            </div>
+
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color: #00ffcc;">1. Apa arti negara maju?</h3>
+                <p><strong>Negara maju</strong> adalah negara yang hidup masyarakatnya relatif sejahtera, pendidikannya baik, layanan kesehatannya kuat, industrinya modern, dan pemerintahannya berjalan tertib. Negara maju bukan hanya dilihat dari gedung tinggi, jalan tol, atau pusat perbelanjaan yang banyak. Yang lebih penting adalah apakah masyarakatnya bisa hidup aman, sehat, terdidik, dan punya pekerjaan yang layak.</p>
+                <p>Kalau dijelaskan dengan bahasa sederhana, negara maju itu seperti rumah yang tidak hanya besar, tetapi juga rapi, kuat, nyaman, dan semua penghuninya punya tugas yang jelas. Jadi, kemajuan negara bukan hanya soal uang, tetapi juga soal keteraturan, ilmu, teknologi, dan sikap disiplin warganya.</p>
+            </div>
+
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color: #ffd700;">2. Mengapa Indonesia punya peluang besar?</h3>
+                <p>Indonesia memiliki beberapa modal penting. Pertama, jumlah penduduknya sangat besar. Ini bisa menjadi kekuatan jika penduduknya sehat, terampil, dan produktif. Kedua, Indonesia memiliki sumber daya alam yang beragam. Ketiga, Indonesia berada di posisi strategis karena berada di jalur perdagangan dunia. Keempat, perekonomian Indonesia masih terus tumbuh, sehingga masih ada ruang untuk berkembang lebih jauh. <sup>[2][1]</sup></p>
+                <p>Namun, modal besar saja tidak cukup. Penduduk yang banyak bisa menjadi kekuatan kalau mereka mendapat pendidikan yang baik dan pekerjaan yang sesuai. Sebaliknya, kalau keterampilan rendah dan lapangan kerja kurang, jumlah penduduk besar justru bisa menimbulkan pengangguran. Karena itu, yang paling penting bukan hanya banyaknya penduduk, tetapi <strong>kualitas penduduk</strong>. <span class="term">SDM (sumber daya manusia)</span> adalah istilah untuk menyebut kemampuan, pengetahuan, dan keterampilan manusia yang bekerja dan membangun negara.</p>
+                <p>Indonesia juga akan mengalami <span class="highlight">bonus demografi</span> (<span class="term">bonus demografi</span> adalah masa ketika penduduk usia kerja jauh lebih banyak daripada anak-anak dan lansia). Pada masa ini, negara bisa tumbuh lebih cepat karena tenaga kerja produktif sangat banyak. Tetapi bonus ini hanya bermanfaat kalau sekolah, pelatihan, kesehatan, dan lapangan kerja disiapkan dengan baik. Kalau tidak siap, bonus demografi dapat berubah menjadi beban.</p>
+            </div>
+
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color: #32CD32;">3. Apa saja syarat agar Indonesia menjadi negara maju?</h3>
+                <p>Agar Indonesia bisa maju, ada beberapa syarat yang harus berjalan bersama-sama. Syarat-syarat ini saling berkaitan dan tidak bisa dipisahkan.</p>
+
+                <p><strong>a. Pendidikan dan keterampilan yang lebih baik</strong><br>
+                Sekolah harus membantu siswa bukan hanya agar pandai menghafal, tetapi juga agar mampu berpikir, memecahkan masalah, bekerja sama, dan menggunakan teknologi. Dunia kerja sekarang membutuhkan orang yang kreatif, disiplin, dan mau terus belajar. Karena itu, <span class="term">R&D (research and development / penelitian dan pengembangan)</span> sangat penting. R&D adalah kegiatan mencari ide baru, menguji cara baru, dan menciptakan produk baru.</p>
+
+                <p><strong>b. Industri yang tidak hanya menjual bahan mentah</strong><br>
+                Indonesia tidak cukup hanya menjual bahan mentah. Bahan mentah perlu diolah terlebih dahulu agar nilainya lebih tinggi. Proses pengolahan ini disebut <span class="highlight">hilirisasi</span> (<span class="term">downstream processing</span> / pengolahan lanjutan). Contohnya, hasil tambang atau hasil pertanian tidak hanya dijual dalam bentuk asli, tetapi diolah menjadi barang setengah jadi atau barang jadi. Dengan cara ini, nilai jual bisa naik, lapangan kerja bertambah, dan kemampuan industri dalam negeri ikut berkembang.</p>
+
+                <p><strong>c. Teknologi dan digitalisasi</strong><br>
+                Sekarang dunia bergerak cepat. Banyak pekerjaan memakai komputer, internet, dan sistem digital. Karena itu, Indonesia perlu membangun teknologi digital yang kuat. Misalnya, sekolah memakai sistem belajar digital, kantor memakai layanan daring, dan industri memakai mesin modern. Di bidang ini, <span class="term">AI (kecerdasan buatan)</span> mulai banyak dipakai untuk membantu pekerjaan, mengolah data, dan membuat layanan menjadi lebih cepat. Tetapi AI bukan pengganti manusia sepenuhnya. AI adalah alat bantu yang tetap harus diarahkan oleh manusia yang cerdas dan jujur.</p>
+
+                <p><strong>d. Pangan dan energi yang kuat</strong><br>
+                Negara maju harus mampu menjaga kebutuhan pokok rakyatnya. Karena itu, Indonesia perlu memperkuat <span class="highlight">ketahanan pangan</span> (kemampuan negara untuk menyediakan makanan yang cukup, aman, dan terjangkau). Selain itu, Indonesia juga perlu memperbanyak <span class="term">EBT (energi baru terbarukan)</span>, yaitu energi yang berasal dari sumber alam yang tidak cepat habis, seperti matahari, angin, air, dan panas bumi. Dalam banyak dokumen pembangunan, arah ini juga sering disebut menuju <span class="term">green economy (ekonomi hijau)</span>, yaitu kegiatan ekonomi yang tetap maju tetapi lebih ramah lingkungan.</p>
+
+                <p><strong>e. Pemerintahan yang bersih dan tertib</strong><br>
+                Pembangunan akan berjalan lambat jika ada korupsi, aturan yang tidak jelas, atau pelayanan yang buruk. Karena itu, negara maju memerlukan hukum yang adil, pelayanan publik yang cepat, dan pemimpin yang bertanggung jawab. Anggaran negara harus dipakai untuk hal-hal yang benar-benar bermanfaat, seperti sekolah, rumah sakit, jalan, pelatihan kerja, dan riset.</p>
+            </div>
+
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color: #ff3366;">4. Apa tantangan terbesar yang harus dihindari?</h3>
+                <p>Salah satu tantangan besar adalah <span class="term">middle income trap (jebakan pendapatan menengah)</span>. Ini adalah keadaan ketika suatu negara sudah tidak miskin lagi, tetapi juga belum berhasil menjadi negara maju. Negara seperti ini biasanya berhenti berkembang karena produktivitasnya rendah, inovasinya sedikit, dan industrinya tidak naik kelas. Jadi, negara terlihat maju di luar, tetapi belum kuat secara struktur ekonomi.</p>
+                <p>Indonesia harus menghindari keadaan seperti itu. Caranya adalah dengan terus meningkatkan mutu pendidikan, menambah keahlian kerja, memperluas industri bernilai tambah, dan memperbaiki tata kelola. Jika semua itu dilakukan, Indonesia tidak hanya tumbuh, tetapi juga tumbuh dengan kuat dan merata.</p>
+            </div>
+
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color: #00ffcc;">5. Penjelasan sederhana untuk mudah diingat</h3>
+                <div class="animation-desc-box">
+                    <p style="margin-top: 0;"><strong>Bayangkan Indonesia seperti sebuah dapur besar.</strong></p>
+                    <p>Supaya makanan enak bisa jadi, dapur itu harus punya banyak bahan, alat yang baik, dan orang yang pandai memasak. Sama seperti itu, agar Indonesia bisa menjadi negara maju, ada beberapa hal yang harus berjalan bersama.</p>
+                    <ul>
+                        <li><strong>Penduduk yang banyak</strong> berarti Indonesia punya banyak orang yang bisa bekerja. Tetapi, jumlah yang banyak saja belum cukup. Orang-orang itu juga harus sehat, terdidik, dan punya keterampilan.</li>
+                        <li><strong>Pendidikan yang baik</strong> adalah tempat belajar membaca, berhitung, berpikir, dan memecahkan masalah. Kalau pendidikan baik, anak muda lebih siap mendapatkan pekerjaan yang bagus.</li>
+                        <li><strong>Industri dan teknologi</strong> membantu pekerjaan menjadi lebih cepat, lebih rapi, dan hasilnya lebih banyak. Contohnya, pabrik, mesin, komputer, dan internet membuat pekerjaan tidak perlu dilakukan semuanya dengan cara manual.</li>
+                        <li><strong>Hilirisasi</strong> berarti bahan mentah tidak dijual begitu saja. Bahan itu diolah dulu di dalam negeri supaya harganya naik. Contohnya, buah bukan hanya dijual sebagai buah, tetapi juga dibuat jus, selai, atau makanan lain yang lebih bernilai.</li>
+                        <li><strong>Negara maju</strong> adalah hasil akhirnya, di mana dapur tersebut sudah berfungsi dengan sempurna dan menghasilkan kehidupan yang sejahtera, aman, serta semua kebutuhan masyarakatnya terpenuhi.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color: #ffd700;">6. Optimalisasi Sumber Daya Alam</h3>
+                <p>Kunci pertama untuk menjadi negara maju adalah bagaimana kita tidak lagi sekadar menjual barang mentah, melainkan mengolah kekayaan alam tersebut agar memiliki nilai jual tinggi di pasar dunia. Dari sektor keanekaragaman hayati, hutan hujan tropis kita menyimpan ribuan jenis tanaman obat yang siap dikembangkan menjadi industri farmasi dan jamu modern yang bernilai triliunan rupiah. Dari sektor pertanian, lahan subur yang kita miliki bisa difokuskan untuk menggenjot produksi komoditas primadona dunia menjanjikan ketahanan pangan melalui industri perikanan modern. Kita juga mulai mengembangkan industri pangan fungsional, yaitu makanan yang tidak hanya mengenyangkan tetapi terbukti menyembuhkan penyakit (nutrasetikal), seperti inovasi obat dari ekstrak tempe atau minyak ikan nusantara. Selain itu, dengan melimpahnya cahaya matahari dan panas bumi, Indonesia sangat siap beralih menjadi negara pelopor energi terbarukan yang bersih, meninggalkan bahan bakar fosil yang kotor dan perlahan habis.</p>
+            </div>
+
+            <div class="reveal" style="margin-bottom: 2rem;">
+                <h3 style="color: #00ffcc;">7. Kekuatan Bonus Demografi</h3>
+                <p>Kunci kedua yang tidak kalah pentingnya adalah Bonus Demografi. Ini adalah sebuah periode emas langka di mana jumlah penduduk usia kerja (antara 15 hingga 64 tahun) jauh lebih banyak dibandingkan dengan penduduk usia tidak produktif (anak-anak dan lansia). Ibarat sebuah mobil, saat ini Indonesia memiliki mesin dengan jumlah silinder penggerak yang sangat banyak, sementara beban penumpangnya relatif ringan. Kondisi ini memberikan dampak ekonomi yang luar biasa berantai.</p>
+                <p>Pertama, ledakan jumlah tenaga kerja ini akan menggenjot produktivitas pabrik, perusahaan, dan sektor jasa menjadi maksimal, yang otomatis meningkatkan pendapatan negara secara keseluruhan. Kedua, karena banyak orang yang bekerja dan mendapatkan gaji, daya beli masyarakat akan melonjak drastis. Mereka akan lebih sering berbelanja, membeli rumah, kendaraan, dan kebutuhan lainnya, yang membuat roda perputaran ekonomi di dalam negeri semakin kencang. Ketiga, generasi muda ini umumnya lahir di era internet. Mereka sangat melek teknologi, kreatif, dan cepat beradaptasi dengan inovasi-inovasi baru, sehingga mampu menciptakan lapangan kerja modern seperti bisnis startup digital. Keempat, melihat pasar konsumen yang besar dan tenaga kerja yang melimpah, para investor kelas dunia akan berbondong-bondong datang menanamkan modalnya untuk membangun pabrik, jalan tol, dan rumah sakit di Indonesia.</p>
+            </div>
+
+            <div class="reveal" style="margin-top: 2.5rem;">
+                <h3 style="color:#00ffcc;">Sumber yang digunakan</h3>
+                <ol class="source-list" style="margin-left: 20px; color: #e0e0e0;">
+                    <li><strong>Bappenas</strong> — <em>Ringkasan Eksekutif Visi Indonesia 2045</em>. Dokumen visi pembangunan jangka panjang Indonesia yang menekankan peningkatan kualitas manusia, kesejahteraan, dan daya saing bangsa. <sup>[1]</sup> <a href="https://perpustakaan.bappenas.go.id/e-library/file_upload/koleksi/migrasi-data-publikasi/file/Policy_Paper/Ringkasan%20Eksekutif%20Visi%20Indonesia%202045_Final.pdf" target="_blank" rel="noopener noreferrer">Buka dokumen</a></li>
+                    <li><strong>BPS (Badan Pusat Statistik)</strong> — <em>Jumlah Penduduk Pertengahan Tahun (Ribu Jiwa), 2025</em>. Menunjukkan jumlah penduduk Indonesia pada pertengahan 2025 sekitar 284,4 juta jiwa. <sup>[2]</sup> <a href="https://www.bps.go.id/id/statistics-table/2/MTk3NSMy/jumlah-penduduk-pertengahan-tahun--ribu-jiwa-.html" target="_blank" rel="noopener noreferrer">Buka tabel BPS</a></li>
+                    <li><strong>BPS (Badan Pusat Statistik)</strong> — <em>Ekonomi Indonesia Tahun 2025 Tumbuh 5,11 Persen</em>. Menunjukkan pertumbuhan ekonomi Indonesia pada tahun 2025. <sup>[3]</sup> <a href="https://www.bps.go.id/id/pressrelease/2026/02/05/2546/ekonomi-indonesia-tahun-2025-tumbuh-5-11-persen.html" target="_blank" rel="noopener noreferrer">Buka rilis BPS</a></li>
+                    <li><strong>BPS (Badan Pusat Statistik)</strong> — <em>Profil Kemiskinan di Indonesia Maret 2025</em>. Menunjukkan persentase penduduk miskin pada Maret 2025 sebesar 8,47 persen. <sup>[4]</sup> <a href="https://www.bps.go.id/id/pressrelease/2025/07/25/2518/persentase-penduduk-miskin-maret-2025-turun-menjadi-8-47-persen-.html" target="_blank" rel="noopener noreferrer">Buka rilis BPS</a></li>
+                </ol>
+                <p class="note" style="margin-top: 10px;">Catatan: istilah asing dan singkatan di bagian ini sudah diberi arti langsung di dalam teks agar mudah dipahami siswa SMP.</p>
+            </div>
+        </section>
+
+
+        <section class="tab-content" id="tab-C">
+            <h2>C. Toponimi (Asal Usul Nama Daerah)</h2>
+            <div class="reveal">
+                <p>Setelah kita memahami luasnya potensi ekonomi yang dimiliki alam Indonesia, kita perlu menyadari identitas dari lingkungan terdekat tempat kita tinggal. Pernahkah kalian bertanya-tanya, mengapa kota kalian diberi nama seperti itu? Atau mengapa gang di depan rumah memiliki nama yang unik? Ilmu yang secara khusus mempelajari asal-usul, arti, dan sejarah di balik nama sebuah tempat (mulai dari nama benua, negara, kota, sungai, hingga jalan) inilah yang disebut dengan <span class="highlight">Toponimi</span>.</p>
+                <p>Toponimi bukanlah sekadar nama acak yang diberikan tanpa alasan. Nama-nama tempat tersebut adalah warisan budaya yang menyimpan rekam jejak sejarah peradaban dan simbol dari kesepakatan sosial masyarakat zaman dahulu. Sering kali, penamaan ini terinspirasi dari kondisi alam sekitar atau sebuah kisah legenda rakyat yang turun-temurun (folklor).</p>
+                <p>Mari kita ambil contoh sejarah nama Kabupaten Pinrang di Sulawesi Selatan. Menurut cerita para tetua adat (folklor), nama ini berawal dari kekaguman warga melihat perubahan sifat seorang tokoh sakti bernama Addatuang Sawitto setelah ia melarikan diri dari kerajaan kata 'perubahan' ini dalam bahasa setempat disebut "pinra". Namun, di sisi lain, ada fakta geografis yang mendukung bahwa dulunya daerah tersebut adalah rawa-rawa yang memaksa warganya selalu berpindah tempat permukiman ("pinra-pinra onroang"). Perpaduan cerita dan fakta alam ini lama-kelamaan melebur dalam pengucapan masyarakat hingga akhirnya disepakati menjadi nama 'Pinrang'. Karena kekayaan makna sejarah inilah, toponimi sangat penting untuk menjaga jati diri daerah dan bahkan menjadi daya tarik cerita yang memikat para wisatawan.</p>
+                
+                <h3 style="color: #ffd700;">Cara Menelusuri Sejarah Toponimi</h3>
+                <p>Jika kalian penasaran dengan asal-usul nama kampung atau kota tempat kalian tinggal, ada beberapa cara seru layaknya seorang detektif sejarah yang bisa kalian lakukan:</p>
+                <ol style="margin-left: 20px; color: #e0e0e0; line-height: 1.8;">
+                    <li style="margin-bottom: 8px;">Langkah pertama adalah berburu literatur. Kalian bisa membaca buku-buku sejarah lokal, artikel jurnal, atau jika beruntung, menemukan arsip pemerintahan kuno peninggalan masa kolonial yang masih mencatat nama asli daerah tersebut sebelum diubah.</li>
+                    <li style="margin-bottom: 8px;">Langkah kedua adalah mempelajari peta-peta klasik dari zaman dulu. Peta adalah mesin waktu misalnya jika kita melihat peta abad ke-17, kita tidak akan menemukan nama 'Jakarta', melainkan sebuah wilayah yang masih bernama 'Batavia', dan sebelumnya bernama 'Jayakarta'.</li>
+                    <li style="margin-bottom: 8px;">Langkah ketiga yang paling menyenangkan adalah turun langsung ke lapangan untuk mewawancarai narasumber sesepuh, seperti kakek nenek, pemangku adat, atau budayawan lokal yang ingat akan cerita-cerita lisan dari generasi leluhur.</li>
+                    <li style="margin-bottom: 8px;">Langkah keempat, perhatikanlah kondisi alam di sekitar kalian. Banyak nama daerah di Indonesia yang diambil langsung dari kondisi geografis yang mencolok. Contohnya adalah Desa Cigumentong di Kabupaten Sumedang. Kata 'gentong' disematkan karena lingkungan desa tersebut sangat subur dan memiliki puluhan mata air yang tak pernah kering, layaknya sebuah wadah air atau gentong raksasa penyedia kehidupan.</li>
+                    <li style="margin-bottom: 8px;">Langkah terakhir, manfaatkan mesin pencari di internet untuk mencocokkan cerita dari warga dengan data sejarah digital, namun pastikan kalian membacanya dari sumber situs atau jurnal yang terpercaya.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="tab-content" id="tab-D">
+            <h2>D. Ekonomi di Lingkungan Sekitar</h2>
+            
+            <div class="reveal">
+                <h3>1. Mengenal Aktor Pelaku Ekonomi</h3>
+                <p>Dalam pertunjukan teater ekonomi di dunia nyata, setiap orang, kelompok, atau instansi memiliki perannya masing-masing. Selama seseorang atau sebuah kelompok melakukan kegiatan memakai barang (konsumsi), membuat barang (production), atau menyalurkan barang (distribusi), maka mereka secara resmi disebut sebagai Pelaku Ekonomi. Secara garis besar, masyarakat dalam sistem ekonomi dibagi menjadi empat kelompok aktor utama yang saling membutuhkan.</p>
+                
+                <h4>a. Rumah Tangga Konsumen (RTK)</h4>
+                <p>Mari kita mulai dari kelompok yang paling dekat dengan kehidupan kita, yaitu Rumah Tangga Konsumen. Ketika kalian pergi ke kantin untuk membeli es teh, saat ibu kalian membeli sayur, atau ketika ayah membelikan kalian sepatu baru, saat itulah keluarga kalian sedang menjalankan peran sebagai RTK. Tugas utama RTK adalah menghabiskan atau menggunakan nilai guna dari barang dan jasa demi memenuhi kebutuhan hidup sehari-hari. Namun, RTK bukan sekadar pihak yang menghabiskan uang. Hebatnya, RTK juga merupakan penyedia modal utama bagi pabrik-pabrik. Misalnya, saat ayah kalian menyewakan tanah kosongnya kepada orang lain untuk dijadikan tempat usaha, atau jika paman kalian bekerja sebagai karyawan di pabrik sepatu, mereka sedang memberikan 'faktor produksi' (berupa lahan dan tenaga kerja) agar si pengusaha bisa menjalankan usahanya.</p>
+                
+                <h4>b. Rumah Tangga Produsen (RTP)</h4>
+                <p>Kelompok kedua adalah Rumah Tangga Produsen. Jika RTK tugasnya memakai barang, maka RTP adalah pihak yang sibuk membuat barang atau menawarkan jasa. Coba tengok keluar rumah pedagang nasi goreng di pojok jalan, ibu pembuat kue basah, tukang cukur rambut, hingga pabrik mobil besar di kawasan industri, semuanya adalah bagian dari Rumah Tangga Produsen. Berdasarkan siapa pemiliknya, produsen ini dibagi dua ada yang murni milik negara (BUMN) dan ada yang dimiliki oleh swasta atau perorangan. Tujuan utama mereka adalah memproduksi barang yang dicari masyarakat untuk mendapatkan keuntungan finansial.</p>
+
+                <h4>c. Rumah Tangga Pemerintahan</h4>
+                <p>Aktor ketiga yang paling berkuasa adalah Rumah Tangga Pemerintahan. Mulai dari kantor balai desa, pemerintah kabupaten, hingga kementerian di ibu kota, mereka memiliki peran yang sangat unik karena bisa menjadi konsumen sekaligus produsen. Sebagai konsumen, pemerintah menghabiskan uang triliunan rupiah (dari uang pajak) untuk membeli aspal pembuat jalan raya, mencetak buku-buku sekolah gratis, dan membayar gaji guru serta tentara. Sebagai produsen, pemerintah juga mendirikan perusahaan seperti Pertamina dan PLN untuk menyediakan bahan bakar dan listrik bagi rakyat. Lebih dari itu, pemerintah bertindak sebagai wasit ekonomi, yang membuat aturan hukum agar tidak ada penjual yang mencurangi pembeli.</p>
+
+                <h4>d. Masyarakat Luar Negeri</h4>
+                <p>Aktor terakhir berada di luar tapal batas negara kita, yakni Masyarakat Luar Negeri. Mengingat tidak ada negara yang bisa membuat semua kebutuhannya sendiri, kita sangat bergantung pada pihak luar negeri. Mereka hadir sebagai pembeli setia (konsumen) dari komoditas ekspor kita, seperti udang dan batu bara yang laku keras di Jepang dan Eropa. Sebaliknya, mereka juga menjadi produsen yang menjual barang impor yang belum bisa kita buat sendiri, seperti mesin pabrik dan baja. Selain soal barang, masyarakat luar negeri memegang peran krusial dengan meminjamkan uang investasi (modal) untuk membangun fasilitas di Indonesia, serta mengirimkan tenaga kerja ahli untuk melatih pekerja lokal.</p>
+            </div>
+
+            <div class="reveal" style="margin-top: 3rem;">
+                <h3>2. Pasar dan Mekanisme Harga</h3>
+                <p>Kebutuhan setiap orang itu berbeda-beda, sangat dipengaruhi oleh pekerjaan, uang yang dimiliki, dan gaya hidup. Karena kebutuhan yang beragam ini, jumlah barang yang dicari pun selalu naik turun. Misalnya, harga tiket kereta api dan harga baju akan sangat mahal menjelang hari raya karena jutaan orang ingin membelinya di waktu yang sama. Namun, seminggu setelah hari raya berlalu, harga akan anjlok menjadi normal karena tidak ada lagi yang panik mencari barang tersebut. Proses tarik-menarik antara orang yang butuh barang dan orang yang menjual barang ini selalu bermuara pada satu wadah yang disebut dengan <span class="highlight">Pasar</span>.</p>
+                <p>Dahulu kala, kita menganggap pasar hanyalah sebuah lapangan becek tempat bertemunya pedagang dan pembeli yang bertatap muka. Kini, definisi pasar jauh melampaui bangunan fisik. Pasar adalah setiap sarana, platform, atau sistem yang memfasilitasi terjadinya transaksi jual beli, baik secara langsung maupun terhubung jauh lewat koneksi internet. Pasar memiliki tiga fungsi utama. Pertama, fungsi distribusi, yakni sebagai jembatan yang menyalurkan barang dari pabrik terpencil hingga sampai ke tangan kalian di rumah. Kedua, fungsi pembentuk harga, di mana pasar menjadi arena tawar-menawar antara pedagang yang ingin untung besar dengan pembeli yang ingin harga murah, sampai ditemukan kesepakatan harga tengah. Ketiga, fungsi promosi, di mana pasar menjadi etalase pamer (seperti pajangan manekin di mal atau iklan diskon di aplikasi) yang menggoda konsumen untuk berbelanja.</p>
+                <p>Dalam interaksi di pasar tersebut, terciptalah suatu kesepakatan nilai yang kita kenal dengan istilah <span class="highlight">Harga</span>. Harga pada dasaranya adalah nilai tukar suatu barang yang disepakati untuk dibayarkan dengan sejumlah uang. Mengapa harga baju di mal jauh lebih mahal daripada baju di pasar tradisional? Karena harga dipengaruhi oleh kualitas, gengsi sebuah merek, hingga kenyamanan tempat kita membelinya. Harga memiliki fungsi yang amat penting dalam kehidupan kita. Bagi kalian sebagai pembeli, harga menjadi alarm panduan untuk mengukur sisa uang saku sebelum memutuskan jadi membeli atau tidak. Jika harganya dirasa tidak masuk akal (terlalu mahal) dengan kualitas yang diberikan, secara otomatis rasionalitas ekonomi kalian akan menolak untuk membelinya.</p>
+            </div>
+        </section>
+
+        <section class="tab-content" id="tab-E">
+            <h2>E. Interaksi Sosial: Status dan Peran</h2>
+            
+            <div class="reveal">
+                <h3>1. Memahami Status Sosial</h3>
+                <p>Sebagai makhluk sosial yang tak bisa hidup sendirian, setiap kali kita melangkah keluar rumah dan berbaur dengan orang lain, kita secara otomatis membawa sebuah identitas atau label yang menempel pada diri kita. Posisi, tempat, atau pangkat yang menempatkan kita dalam struktur masyarakat inilah yang dalam ilmu sosiologi disebut sebagai <span class="highlight">Status Sosial</span>. Penting untuk dicatat, sekecil apa pun peran seseorang, ia pasti memiliki status. Hanya saja, penilaian masyarakat kita sering kali tidak adil dengan memberikan tingkat kehormatan (prestise) yang lebih tinggi kepada profesi tertentu. Bayangkan suasana di dalam sebuah rumah sakit di sana ada dokter spesialis, perawat jaga, satpam, hingga petugas kebersihan. Semuanya penting agar rumah sakit berjalan lancar, namun masyarakat secara otomatis memandang status dokter memiliki derajat kuasa dan wibawa yang lebih tinggi.</p>
+                <p>Lalu, bagaimana caranya seseorang bisa mendapatkan status sosial tersebut? Ada tiga pintu masuk utama:</p>
+                <ul style="margin-left: 20px; color: #e0e0e0; line-height: 1.8;">
+                    <li style="margin-bottom: 8px;"><b>Assigned Status:</b> Yaitu status kehormatan yang tidak diminta, melainkan diberikan sebagai hadiah oleh masyarakat karena orang tersebut dianggap sangat berjasa. Gelar Pahlawan Nasional dan Bapak Proklamator yang dianugerahkan kepada Bung Karno dan Bung Hatta adalah contoh nyata dari status ini.</li>
+                    <li style="margin-bottom: 8px;"><b>Achieved Status:</b> Yakni kedudukan yang sengaja diincar dan diraih melalui pertarungan yang berdarah-darah, kerja keras, sekolah yang tinggi, dan kegigihan pribadi. Ketika kalian berjuang belajar bertahun-tahun untuk akhirnya lulus dan berstatus sebagai insinyur, dokter, atau bahkan musisi terkenal yang masuk nominasi dunia, itu adalah prestasi yang kalian rebut sendiri.</li>
+                    <li style="margin-bottom: 8px;"><b>Ascribed Status:</b> Yaitu status yang diberikan secara cuma-cuma oleh takdir sejak kalian lahir dari perut ibu, tanpa memandang usaha kalian. Terlahir sebagai laki-laki, anak sulung, anak raja, atau memiliki garis keturunan suku bangsa tertentu adalah harga mati yang didapat tanpa perlu diusahakan.</li>
+                </ul>
+                <p>Dalam realitasnya, manusia sangatlah sibuk dan memborong banyak status sekaligus dalam hidupnya. Coba lihat kepala sekolah kalian di lingkungan sekolah, ia memegang status tertinggi pembuat kebijakan. Namun begitu ia pulang dan masuk ke dalam rumahnya, statusnya berubah menjadi seorang ayah (atau ibu) biasa yang harus mendidik anak-anaknya. Lalu ketika malam hari ia keluar untuk ikut ronda siskamling, statusnya kembali turun menjadi warga masyarakat biasa yang setara dengan tetangganya. Semua rentetan status ini bisa terus berganti, bertambah, atau dilepaskan seiring berjalannya usia.</p>
+            </div>
+
+            <div class="reveal" style="margin-top:2rem;">
+                <h3>2. Dinamika Peran Sosial</h3>
+                <p>Jika status adalah "judul jabatan" yang tertulis di kartu nama, maka <span class="highlight">Peran Sosial</span> adalah "daftar tugas" (deskripsi pekerjaan) yang wajib dikerjakan oleh pemilik jabatan tersebut. Masyarakat selalu memiliki bayangan dan ekspektasi yang tinggi terhadap cara seseorang bersikap sesuai dengan status yang disandangnya. Jika seseorang berstatus sebagai kepala sekolah, masyarakat mengharapkan perannya untuk datang pagi-pagi sebagai teladan, bertindak tegas menghukum siswa yang melanggar, bijaksana mendengarkan keluhan guru, dan menjaga wibawa institusi. Rangkaian ekspektasi dan tuntutan perilaku dari orang sekitar inilah yang membentuk peran sosial secara utuh.</p>
+                <p>Namun, menjalani hidup dengan memikul banyak status ganda tidaklah seindah kelihatannya. Di sini lah sering muncul masalah psikologis yang berat, yang dikenal dengan istilah <span class="term">Konflik Peran (Role Conflict)</span> atau ketegangan peran. Konflik ini meledak ketika dua beban kewajiban dari dua status yang berbeda saling bertabrakan dan menuntut untuk dipenuhi di detik yang sama. Ambillah contoh seorang ibu yang juga berkarir sukses sebagai kepala sekolah. Ia mungkin merasakan stres yang luar biasa dan tangisan batin ketika dihadapkan pada jadwal yang bentrok ia harus berdiri memberikan pidato kelulusan untuk siswa-siswinya di sekolahnya sendiri, namun pada jam dan menit yang persis sama, ia juga dituntut hadir membawakan bunga dan merayakan kelulusan anak kandungnya di sekolah lain. Tekanan semacam ini mengharuskan kita memiliki keterampilan tingkat tinggi untuk mengatur prioritas dan menyeimbangkan harapan dari banyak orang agar tidak ada pihak yang dikecewakan.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="panoramaOverlay" class="panorama-overlay">
+    <div id="panoramaHeader" class="panorama-header">
+        <button class="btn-kembali" onclick="closePanorama()"><i class="fas fa-arrow-left"></i> Kembali</button>
+    </div>
+    <iframe id="panoramaIframe" class="panorama-iframe" src="" allowfullscreen allow="fullscreen; xr-spatial-tracking" sandbox="allow-scripts allow-same-origin"></iframe>
+</div>
+
+<div id="forestModal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeForestModal()"><i class="fas fa-times"></i></button>
+        <div class="modal-scroll-area">
+            <h3 id="modalTitle" style="margin-top:0; color:#00ffcc;">Judul</h3>
+            <div id="modalImageContainer" class="modal-image-container">
+                <img id="modalImage" src="" alt="Ilustrasi Hutan">
+                <p id="modalCaption" class="modal-caption"></p>
+                <p id="modalSource" class="note"></p>
+            </div>
+            <p id="modalText">Teks penjelasan...</p>
+        </div>
+    </div>
+</div>
+
+<div id="mineralModal" class="modal-overlay">
+    <div class="modal-content" id="mineralModalContent">
+        <button class="modal-close" onclick="closeMineralModal()"><i class="fas fa-times"></i></button>
+        <div class="modal-scroll-area">
+            <h3 id="mineralTitle" style="margin-top:0;">Eksplorasi Batuan</h3>
+            <!-- Diubah dari model-viewer ke tag img untuk menampilkan gambar batuan -->
+            <img id="mineralImageViewer" class="gold-3d-viewer" src="" alt="Gambar Batuan">
+            <div>
+                <p><strong id="mineralQ1">Apa itu Batuan?</strong></p>
+                <p id="mineralA1"></p>
+                <p><strong id="mineralQ2">Mengapa Masuk Golongan?</strong></p>
+                <p id="mineralA2"></p>
+                <p><strong id="mineralQ3">Bagaimana Diproses?</strong></p>
+                <p id="mineralA3"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // FUNGSI ANIMASI SCROLL REVEAL & ANGKA GRAFIK
+    function triggerAnimations() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 100;
+            
+            if (elementTop < windowHeight - elementVisible && reveals[i].closest('.tab-content.active')) {
+                reveals[i].classList.add("active");
+                
+                let counters = reveals[i].querySelectorAll('.counter');
+                if(counters.length > 0 && !reveals[i].classList.contains('counted')) {
+                    counters.forEach(counter => {
+                        let target = parseFloat(counter.getAttribute('data-target'));
+                        let count = 0;
+                        let increment = target / 60;
+                        let updateCount = () => {
+                            count += increment;
+                            if(count < target) {
+                                counter.innerText = count.toFixed(1);
+                                setTimeout(updateCount, 40);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCount();
+                    });
+                    reveals[i].classList.add('counted');
+                }
+
+                let bars = reveals[i].querySelectorAll('.bar, .stair-step');
+                if(bars.length > 0) {
+                    bars.forEach(bar => {
+                        bar.style.height = bar.getAttribute('data-height');
+                    });
+                }
+            }
+        }
+    }
+
+    // FUNGSI NAVIGASI TAB
+    function openTab(evt, tabId) {
+        document.querySelectorAll('.tab-content').forEach(function(el){ el.classList.remove('active'); });
+        document.querySelectorAll('.tab-link').forEach(function(el){ el.classList.remove('active'); });
+        
+        const panel = document.getElementById(tabId);
+        if (panel) panel.classList.add('active');
+        if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(triggerAnimations, 200);
+    }
+
+    // FUNGSI MODAL HUTAN
+    const forestData = {
+        produksi: {
+            title: "🪓 Hutan Produksi",
+            text: "Hutan Produksi memang secara khusus diperuntukkan bagi kegiatan ekonomi. Masyarakat dan perusahaan berizin boleh memanen kayu, rotan, dan getah pohon untuk industri.",
+            image: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Gambar%20Hutan%20Produksi.jpg",
+            caption: "Hutan Produksi Kayu di Jawa Timur",
+            source: "Sumber antarafoto.com"
+        },
+        lindung: {
+            title: "🛡️ Hutan Lindung",
+            text: "Berfungsi sebagai penjaga keamanan alami, hutan ini dilarang keras untuk ditebang karena tugas utamanya adalah menyerap air hujan, menahan longsor, dan mencegah erosi.",
+            image: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Gambar%20Hutan%20Lindung.jpeg",
+            caption: "Hutan Lindung Wehea, Kalimantan Timur",
+            source: "Sumber inilahjateng.com"
+        },
+        konservasi: {
+            title: "🐾 Hutan Konservasi",
+            text: "Kawasan ini dijaga ketat untuk melindungi keanekaragaman hayati. Dibagi menjadi cagar alam, suaka margasatwa, dan taman nasional untuk rekreasi edukatif.",
+            image: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Gambar%20Hutan%20Konservasi.jpg",
+            caption: "Hutan Konservasi, Kalimantan Barat",
+            source: "Sumber pexels.com"
+        }
+    };
+
+    function openForestModal(type) {
+        const modal = document.getElementById('forestModal');
+        document.getElementById('modalTitle').textContent = forestData[type].title;
+        document.getElementById('modalText').textContent = forestData[type].text;
+        
+        const imgContainer = document.getElementById('modalImageContainer');
+        if (forestData[type].image) {
+            document.getElementById('modalImage').src = forestData[type].image;
+            document.getElementById('modalCaption').textContent = forestData[type].caption;
+            document.getElementById('modalSource').textContent = forestData[type].source;
+            imgContainer.style.display = 'block'; 
+        } else {
+            imgContainer.style.display = 'none'; 
+        }
+        modal.classList.add('show');
+    }
+
+    function closeForestModal() { document.getElementById('forestModal').classList.remove('show'); }
+
+    // --- DATABASE PENJELASAN GAMBAR MINERAL ---
+    const mineralData = {
+        emas: {
+            title: "👑 Eksplorasi Batuan Emas",
+            color: "#ffd700",
+            imgSrc: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Batu%20Emas.png",
+            q1: "Apa itu Batuan Emas (Gold Ore)?",
+            a1: "Batuan emas adalah sekumpulan batuan alam yang di dalamnya mengandung endapan logam mulia emas (Au). Emas murni jarang ditemukan langsung berbentuk batangan berkilau di alam liar.",
+            q2: "Mengapa Masuk Golongan B (Vital)?",
+            a2: "Emas sangat vital bagi perekonomian negara sebagai cadangan devisa, perhiasan mewah, hingga komponen alat elektronik canggih yang tidak mudah berkarat.",
+            q3: "Bagaimana Emas Diproses?",
+            a3: "Setelah digali, batuan dihancurkan dan diproses secara kimiawi untuk memisahkan emas murni, kemudian dilebur pada suhu lebih dari 1.064°C untuk dicetak menjadi batangan."
+        },
+        bauksit: {
+            title: "🧱 Eksplorasi Batuan Bauksit",
+            color: "#ff8c00",
+            imgSrc: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Batu%20Bauksit.png",
+            q1: "Apa itu Batuan Bauksit (Bauxite)?",
+            a1: "Bauksit adalah batuan berbentuk tanah liat atau kerikil kemerahan yang merupakan bijih atau bahan baku utama penghasil logam aluminium.",
+            q2: "Mengapa Masuk Golongan B (Vital)?",
+            a2: "Logam aluminium yang dihasilkan sangat penting dan vital untuk industri transportasi (badan pesawat terbang dan mobil), kemasan makanan, hingga konstruksi bangunan karena sifatnya yang ringan namun kuat.",
+            q3: "Bagaimana Bauksit Diproses?",
+            a3: "Bauksit dihancurkan dan dimurnikan menggunakan metode yang disebut 'Proses Bayer' untuk menghasilkan serbuk putih alumina. Setelah itu, alumina dilebur menggunakan aliran listrik tegangan tinggi hingga menjadi aluminium murni."
+        },
+        timah: {
+            title: "🥫 Eksplorasi Batuan Timah",
+            color: "#b0c4de",
+            imgSrc: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Batu%20Timah.png",
+            q1: "Apa itu Batuan Timah (Cassiterite)?",
+            a1: "Timah atau kasiterit adalah batuan mineral gelap yang menyebar di dalam tanah. Indonesia adalah salah satu penghasil timah terbesar di dunia, dengan tambang utama berada di Kepulauan Bangka Belitung.",
+            q2: "Mengapa Masuk Golongan B (Vital)?",
+            a2: "Timah sangat dibutuhkan oleh pasar global karena fungsinya sebagai pelapis logam antikarat (seperti pada kaleng makanan) dan sebagai bahan utama 'solder' penyambung komponen di semua perangkat elektronik (HP, laptop).",
+            q3: "Bagaimana Timah Diproses?",
+            a3: "Batuan timah dicuci menggunakan air bertekanan untuk memisahkannya dari tanah biasa. Setelah itu, timah dilebur di dalam tungku raksasa bersama karbon/batu bara untuk menghilangkan oksigennya hingga menghasilkan timah cair murni."
+        },
+        tembaga: {
+            title: "🥉 Eksplorasi Batuan Tembaga",
+            color: "#cd7f32",
+            imgSrc: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Batu%20Tembaga.png",
+            q1: "Apa itu Batuan Tembaga (Copper)?",
+            a1: "Tembaga adalah mineral batuan yang sering ditemukan bercampur dengan bijih emas dan perak. Salah satu tambang tembaga terbesar di dunia berada di Papua, Indonesia.",
+            q2: "Mengapa Masuk Golongan B (Vital)?",
+            a2: "Tembaga memiliki daya hantar listrik (konduktivitas) yang sangat luar biasa. Tanpa tembaga, kita tidak bisa memproduksi kabel listrik, generator, dinamo, dan mesin-mesin industri.",
+            q3: "Bagaimana Tembaga Diproses?",
+            a3: "Batuan tembaga digiling menjadi bubuk, dicampur dengan bahan kimia dan air agar tembaganya mengapung (proses flotasi). Kemudian, bubuk tersebut dilebur dan dimurnikan menggunakan aliran listrik (elektrolisis) hingga mencapai kemurnian 99,9%."
+        },
+        nikel: {
+            title: "🔋 Eksplorasi Batuan Nikel",
+            color: "#32cd32",
+            imgSrc: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Batu%20Nikel.png",
+            q1: "Apa itu Batuan Nikel (Nickel)?",
+            a1: "Batuan nikel di Indonesia umumnya berupa tanah 'laterit' (berwarna cokelat kemerahan atau kehijauan) yang banyak ditemukan di daerah Sulawesi dan Maluku.",
+            q2: "Mengapa Masuk Golongan B (Vital)?",
+            a2: "Nikel adalah 'emas baru' di era modern. Mineral ini merupakan bahan baku absolut untuk menciptakan campuran baja anti karat (stainless steel) yang kokoh, dan bahan utama pembuat baterai kendaran listrik (Electric Vehicle).",
+            q3: "Bagaimana Nikel Diproses?",
+            a3: "Tanah laterit nikel dimasukkan ke dalam pabrik pemurnian bersuhu ekstrem (Smelter). Di sana, nikel dipisahkan dari unsur besi dan zat pengotor lainnya hingga menjadi produk setengah jadi, seperti feronikel atau nikel sulfat."
+        },
+        batubara: {
+            title: "⚫ Eksplorasi Batu Bara",
+            color: "#aaaaaa",
+            imgSrc: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Batu%20Bara.png",
+            q1: "Apa itu Batu Bara (Coal)?",
+            a1: "Batu bara adalah batuan sedimen padat berwarna hitam yang sangat mudah terbakar. Hebatnya, batuan ini sebenarnya terbentuk dari fosil sisa-sisa tumbuhan purba yang terpendam di dalam tanah selama jutaan tahun.",
+            q2: "Mengapa Masuk Golongan A (Strategis)?",
+            a2: "Berbeda dengan mineral lain, batu bara masuk golongan strategis yang dikuasai negara karena menyangkut ketahanan energi nasional. Batu bara adalah bahan bakar utama untuk menggerakkan Pembangkit Listrik Tenaga Uap (PLTU).",
+            q3: "Bagaimana Batu Bara Diproses?",
+            a3: "Setelah digali dan dipisahkan dari lapisan tanah penutupnya, batu bara tidak perlu dilebur. Batuan ini dihancurkan menjadi potongan kecil, dibersihkan dari debu pengotor, dan langsung siap dibakar di dalam tungku pembangkit listrik."
+        },
+        granit: {
+            title: "🪨 Eksplorasi Batuan Granit",
+            color: "#e6e6fa",
+            imgSrc: "https://raw.githubusercontent.com/muhammadedriashalwa2023-hash/Socialsphere/main/Batu%20Granit.png",
+            q1: "Apa itu Batuan Granit (Granite)?",
+            a1: "Granit adalah jenis batuan beku vulkanik yang sangat keras. Batuan ini terbentuk akibat magma panas dari dalam bumi yang mendingin dan membeku secara perlahan, sehingga memunculkan corak bintik-bintik kristal alami.",
+            q2: "Mengapa Masuk Golongan C (Industri)?",
+            a2: "Granit tidak tergolong logam vital, melainkan bahan galian industri. Karena kekuatannya menahan beban dan coraknya yang indah, granit sangat digemari sebagai material konstruksi arsitektur, seperti lantai ubin, dinding, dan meja dapur.",
+            q3: "Bagaimana Granit Diproses?",
+            a3: "Bongkahan granit besar dipotong langsung dari tebing tambang menggunakan alat gergaji kawat intan raksasa. Setelah itu, balok batu dikirim ke pabrik untuk diiris tipis menjadi lembaran, lalu dihaluskan dan dipoles hingga mengkilap sempurna."
+        }
+    };
+
+    function openMineralModal(type) {
+        const data = mineralData[type];
+        const titleEl = document.getElementById('mineralTitle');
+        titleEl.innerHTML = data.title;
+        titleEl.style.color = data.color;
+        document.getElementById('mineralModalContent').style.borderTopColor = data.color;
+
+        // Mengubah gambar viewer
+        const viewer = document.getElementById('mineralImageViewer');
+        viewer.src = data.imgSrc;
+
+        const q1 = document.getElementById('mineralQ1');
+        q1.textContent = data.q1;
+        q1.style.color = data.color;
+        document.getElementById('mineralA1').textContent = data.a1;
+
+        const q2 = document.getElementById('mineralQ2');
+        q2.textContent = data.q2;
+        q2.style.color = data.color;
+        document.getElementById('mineralA2').textContent = data.a2;
+
+        const q3 = document.getElementById('mineralQ3');
+        q3.textContent = data.q3;
+        q3.style.color = data.color;
+        document.getElementById('mineralA3').textContent = data.a3;
+
+        const modal = document.getElementById('mineralModal');
+        modal.classList.add('show');
+    }
+
+    function closeMineralModal() { 
+        document.getElementById('mineralModal').classList.remove('show'); 
+        
+        // Membersihkan gambar setelah animasi modal tertutup (300ms)
+        // Hal ini untuk mencegah efek 'freeze' atau bocornya gambar sebelumnya saat membuka batuan lain
+        setTimeout(() => {
+            document.getElementById('mineralImageViewer').src = "";
+        }, 300);
+    }
+
+    // --- FUNGSI PANORAMA 360 FULLSCREEN (TERKUNCI & BERSIH) ---
+    function openPanorama(url) {
+        const overlay = document.getElementById('panoramaOverlay');
+        const iframe = document.getElementById('panoramaIframe');
+        
+        iframe.src = url;
+        overlay.classList.add('show');
+        document.body.style.overflow = 'hidden'; // Matikan scroll background
+        
+        // Paksa overlay masuk Native Fullscreen (Menutupi URL bar browser)
+        if (overlay.requestFullscreen) {
+            overlay.requestFullscreen().catch(err => console.log(err));
+        } else if (overlay.webkitRequestFullscreen) { 
+            overlay.webkitRequestFullscreen();
+        } else if (overlay.msRequestFullscreen) { 
+            overlay.msRequestFullscreen();
+        }
+    }
+
+    function closePanorama() {
+        const overlay = document.getElementById('panoramaOverlay');
+        const iframe = document.getElementById('panoramaIframe');
+        
+        overlay.classList.remove('show');
+        iframe.src = "";
+        document.body.style.overflow = 'auto'; // Kembalikan scroll background
+        
+        // Keluar dari Native Fullscreen secara elegan
+        if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+        }
+    }
+
+    // Pendeteksi jika pengguna keluar dari fullscreen secara manual (misal memencet tombol ESC / Back HP)
+    document.addEventListener('fullscreenchange', handleFullscreenExit);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenExit);
+    document.addEventListener('MSFullscreenChange', handleFullscreenExit);
+
+    function handleFullscreenExit() {
+        const overlay = document.getElementById('panoramaOverlay');
+        if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.msFullscreenElement) {
+            if(overlay.classList.contains('show')) {
+                // Tutup panorama secara otomatis jika keluar dari fullscreen
+                overlay.classList.remove('show');
+                document.getElementById('panoramaIframe').src = "";
+                document.body.style.overflow = 'auto';
+            }
+        }
+    }
+
+    // Event listeners general
+    window.addEventListener("scroll", triggerAnimations);
+    window.addEventListener('click', function(event) {
+        if (event.target === document.getElementById('forestModal')) closeForestModal();
+        if (event.target === document.getElementById('mineralModal')) closeMineralModal();
+    });
+
+    triggerAnimations();
+</script>
+</body>
+</html>
